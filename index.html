@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary 24.5.2022 - 24.12.2026 ✨</title>
+    <style>
+        :root {
+            --rose-bg-1: #fff1f4;
+            --rose-bg-2: #ffe0e8;
+            --card: rgba(255, 255, 255, 0.92);
+            --accent: #c92a63;
+            --accent-deep: #9e1b4b;
+            --ink: #3c2430;
+            --muted: #8a6475;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: radial-gradient(circle at top, #fff8fa, var(--rose-bg-1) 45%, var(--rose-bg-2));
+            font-family: "Myanmar Text", "Pyidaungsu", system-ui, sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts & stickers effect */
+        .floating-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floater {
+            position: absolute;
+            bottom: -40px;
+            font-size: 1.4rem;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 6px 10px rgba(201, 42, 99, 0.12));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-112vh) translateX(26px) rotate(14deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 640px;
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 34px 26px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 24px 60px rgba(158, 27, 75, 0.14);
+        }
+
+        /* Lock Screen */
+        .lock-screen {
+            text-align: center;
+            padding: 16px 8px;
+        }
+
+        .lock-sticker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+            animation: gentlePulse 2.6s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+
+        .pill {
+            display: inline-block;
+            background: #ffe3ea;
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+            color: var(--accent-deep);
+        }
+
+        .lead {
+            margin: 0 0 24px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .code-input {
+            width: 100%;
+            max-width: 280px;
+            text-align: center;
+            font-size: 1.35rem;
+            letter-spacing: 0.12em;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 2px solid #f0c4d1;
+            background: #fff;
+            color: var(--accent-deep);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .code-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(201, 42, 99, 0.12);
+        }
+
+        .shake {
+            animation: shakeX 0.36s ease;
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .unlock-btn {
+            display: block;
+            margin: 18px auto 0;
+            border: none;
+            background: linear-gradient(135deg, var(--accent), #e0487c);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 13px 32px;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 12px 26px rgba(201, 42, 99, 0.28);
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.03);
+        }
+
+        .hint {
+            margin-top: 14px;
+            min-height: 24px;
+            font-size: 0.92rem;
+            color: var(--accent);
+        }
+
+        /* Unlocked Anniversary Page */
+        .anniversary-screen {
+            display: none;
+            animation: fadeSlideUp 0.65s ease forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .date-tag {
+            background: #fff0f4;
+            border: 1px solid #f4c8d6;
+            color: var(--accent-deep);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .sticker-strip {
+            display: flex;
+            gap: 8px;
+            font-size: 1.35rem;
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #ffe9ef;
+            aspect-ratio: 4 / 5;
+            max-height: 460px;
+            margin: 0 auto;
+            box-shadow: 0 14px 32px rgba(158, 27, 75, 0.14);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            transition: opacity 0.4s ease;
+        }
+
+        .thumb-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .thumb-btn {
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 0;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            cursor: pointer;
+            background: #ffe9ef;
+            opacity: 0.72;
+            transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+        }
+
+        .thumb-btn.active {
+            border-color: var(--accent);
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .caption-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 14px;
+            font-size: 0.94rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+
+        .photo-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chip-btn {
+            border: 1px solid #ecc6d3;
+            background: #fff;
+            color: var(--accent-deep);
+            border-radius: 12px;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .chip-btn:hover {
+            background: #fff4f7;
+        }
+
+        .letter-box {
+            margin-top: 24px;
+            background: #fff9fb;
+            border: 1px solid #f8dce5;
+            border-radius: 20px;
+            padding: 22px 20px;
+        }
+
+        .letter-box p {
+            margin: 0 0 14px;
+            line-height: 2;
+            font-size: 1.06rem;
+        }
+
+        .letter-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sticker-shelf {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .sticker-badge {
+            background: #fff;
+            border: 1px solid #f4d2dd;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.92rem;
+            color: var(--ink);
+            box-shadow: 0 4px 12px rgba(201, 42, 99, 0.06);
+        }
+
+        .lock-again-row {
+            margin-top: 20px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+    <main class="shell">
+        <!-- Anniversary Lock Screen -->
+        <section class="lock-screen" id="lockScreen">
+            <div class="lock-sticker">🔐 <span>🧸</span> <span>💌</span></div>
+            <div class="pill">Anniversary Lock</div>
+            <h1>ကိုယ်တို့ရဲ့ လျှို့ဝှက်နေ့စွဲ</h1>
+            <p class="lead">အထဲက အမှတ်တရစာမျက်နှာကို ဖွင့်ဖို့ <strong>24.5.2022</strong> ကို ရိုက်ထည့်ပေးပါ။</p>
+
+            <input
+                type="text"
+                id="passcodeInput"
+                class="code-input"
+                placeholder="24.5.2022"
+                autocomplete="off"
+                inputmode="text"
+            >
+            <button type="button" class="unlock-btn" id="unlockBtn">သော့ဖွင့်မယ် ✨</button>
+            <div class="hint" id="hintText"></div>
+        </section>
+
+        <!-- Unlocked Anniversary Content -->
+        <section class="anniversary-screen" id="anniversaryScreen">
+            <div class="header-row">
+                <span class="date-tag">24.5.2022 — 24.12.2026</span>
+                <div class="sticker-strip" aria-hidden="true">
+                    <span>🌷</span><span>🎀</span><span>💖</span><span>✨</span>
+                </div>
+            </div>
+
+            <div class="photo-frame">
+                <img id="slideImage" src="1000025596_0_1_4234147.jpg" alt="Anniversary memory photo">
+            </div>
+
+            <div class="thumb-row" id="thumbRow">
+                <button type="button" class="thumb-btn active" data-index="0" aria-label="Photo 1">
+                    <img src="1000025596_0_1_4234147.jpg" alt="Memory 1">
+                </button>
+                <button type="button" class="thumb-btn" data-index="1" aria-label="Photo 2">
+                    <img src="1000022843.jpg" alt="Memory 2">
+                </button>
+                <button type="button" class="thumb-btn" data-index="2" aria-label="Photo 3">
+                    <img src="1000022586.jpg" alt="Memory 3">
+                </button>
+            </div>
+
+            <div class="caption-bar">
+                <span id="photoCaption">အမှတ်တရ (၁) — Department of Chemistry ရှေ့က အချိန်လေး</span>
+                <div class="photo-controls">
+                    <button type="button" class="chip-btn" id="prevPhoto">← ရှေ့ပုံ</button>
+                    <button type="button" class="chip-btn" id="nextPhoto">နောက်ပုံ →</button>
+                </div>
+            </div>
+
+            <div class="letter-box">
+                <p><strong>24.5.2022</strong> ကနေ <strong>24.12.2026</strong> အထိ ဖြတ်သန်းခဲ့တဲ့ အချိန်တွေအတွက် အရမ်းကျေးဇူးတင်ပါတယ်။</p>
+                <p>ဓာတ်ပုံထဲက အမှတ်တရလေးတွေလိုပဲ နေ့ရက်တိုင်းမှာ အတူတူ ရှိနေပေးတာကို အမြဲတန်ဖိုးထားတယ်။</p>
+                <p>နောက်ထပ်နှစ်တွေမှာလည်း ဒီလိုပဲ လက်တွဲပြီး အတူတူ ဆက်လျှောက်သွားချင်တယ်။ ချစ်တယ်နော်။</p>
+            </div>
+
+            <div class="sticker-shelf">
+                <span class="sticker-badge">🫶 Forever Us</span>
+                <span class="sticker-badge">🍓 Sweet Moments</span>
+                <span class="sticker-badge">🌙 Always By Your Side</span>
+                <span class="sticker-badge">🥂 Happy Anniversary</span>
+            </div>
+
+            <div class="lock-again-row">
+                <button type="button" class="chip-btn" id="lockAgainBtn">ပြန်ပိတ်မယ် 🔒</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const REQUIRED_CODE = "24.5.2022";
+
+        const photos = [
+            {
+                src: "1000025596_0_1_4234147.jpg",
+                caption: "အမှတ်တရ (၁) — Department of Chemistry ရှေ့က အချိန်လေး"
+            },
+            {
+                src: "1000022843.jpg",
+                caption: "အမှတ်တရ (၂) — အတူတူ လျှောက်လည်ခဲ့တဲ့ နေ့လေး"
+            },
+            {
+                src: "1000022586.jpg",
+                caption: "အမှတ်တရ (၃) — 05/31/2023 ညနေခင်း အမှတ်တရ"
+            }
+        ];
+
+        const stickers = ["💖", "🌷", "✨", "🎀", "🫶", "🍓", "🌸", "💫"];
+
+        const lockScreen = document.getElementById("lockScreen");
+        const anniversaryScreen = document.getElementById("anniversaryScreen");
+        const passcodeInput = document.getElementById("passcodeInput");
+        const unlockBtn = document.getElementById("unlockBtn");
+        const hintText = document.getElementById("hintText");
+        const lockAgainBtn = document.getElementById("lockAgainBtn");
+
+        const slideImage = document.getElementById("slideImage");
+        const photoCaption = document.getElementById("photoCaption");
+        const prevPhoto = document.getElementById("prevPhoto");
+        const nextPhoto = document.getElementById("nextPhoto");
+        const thumbButtons = Array.from(document.querySelectorAll(".thumb-btn"));
+        const floatingLayer = document.getElementById("floatingLayer");
+
+        let currentIndex = 0;
+
+        function renderPhoto(idx) {
+            currentIndex = (idx + photos.length) % photos.length;
+            slideImage.style.opacity = "0.35";
+            setTimeout(() => {
+                slideImage.src = photos[currentIndex].src;
+                photoCaption.textContent = photos[currentIndex].caption;
+                slideImage.style.opacity = "1";
+            }, 140);
+
+            thumbButtons.forEach((btn, i) => {
+                btn.classList.toggle("active", i === currentIndex);
+            });
+        }
+
+        function unlockPage() {
+            const cleaned = passcodeInput.value.trim();
+            if (cleaned === REQUIRED_CODE) {
+                hintText.textContent = "";
+                lockScreen.style.display = "none";
+                anniversaryScreen.style.display = "block";
+                renderPhoto(0);
+            } else {
+                hintText.textContent = "နေ့စွဲလေး မမှန်သေးပါဘူး — 24.5.2022 လို့ ရိုက်ထည့်ကြည့်ပါ။";
+                passcodeInput.classList.remove("shake");
+                void passcodeInput.offsetWidth;
+                passcodeInput.classList.add("shake");
+            }
+        }
+
+        function seedFloaters() {
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement("span");
+                el.className = "floater";
+                el.textContent = stickers[i % stickers.length];
+                el.style.left = `${(i * 5.7) % 96}%`;
+                el.style.animationDuration = `${8 + (i % 6) * 1.8}s`;
+                el.style.animationDelay = `${(i % 7) * -1.5}s`;
+                el.style.fontSize = `${1.15 + (i % 4) * 0.28}rem`;
+                floatingLayer.appendChild(el);
+            }
+        }
+
+        unlockBtn.addEventListener("click", unlockPage);
+        passcodeInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") unlockPage();
+        });
+
+        prevPhoto.addEventListener("click", () => renderPhoto(currentIndex - 1));
+        nextPhoto.addEventListener("click", () => renderPhoto(currentIndex + 1));
+
+        thumbButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                renderPhoto(Number(btn.dataset.index));
+            });
+        });
+
+        lockAgainBtn.addEventListener("click", () => {
+            passcodeInput.value = "";
+            anniversaryScreen.style.display = "none";
+            lockScreen.style.display = "block";
+        });
+
+        seedFloaters();
+    </script>
+</body>
+</html>
